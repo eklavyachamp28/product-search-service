@@ -104,3 +104,7 @@ frontend/src
 - [ ] Zero-downtime reindex through index aliases
 - [ ] Search analytics (top queries, zero-result queries) to drive synonym tuning
 - [ ] Learning-to-rank experiment using click data
+
+## Example: multi-select search request
+
+Send one query parameter per selected category rather than a comma-separated value. For example, `curl -G http://localhost:8080/api/products/search --data-urlencode 'category=Books' --data-urlencode 'category=Electronics' --data-urlencode 'size=5'` shows the request shape. Use category names from your indexed catalogue.
