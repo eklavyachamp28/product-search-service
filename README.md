@@ -108,3 +108,7 @@ frontend/src
 ## Example: multi-select search request
 
 Send one query parameter per selected category rather than a comma-separated value. For example, `curl -G http://localhost:8080/api/products/search --data-urlencode 'category=Books' --data-urlencode 'category=Electronics' --data-urlencode 'size=5'` shows the request shape. Use category names from your indexed catalogue.
+
+## Elasticsearch readiness in local development
+
+When running the backend outside Compose, check Elasticsearch first with `curl --fail 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=10s'`. Inspect `timed_out` in the response. The Compose backend uses the internal hostname `elasticsearch` for its connection, whereas commands run on the host use the published port 9200.
