@@ -112,3 +112,7 @@ Send one query parameter per selected category rather than a comma-separated val
 ## Elasticsearch readiness in local development
 
 When running the backend outside Compose, check Elasticsearch first with `curl --fail 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=10s'`. Inspect `timed_out` in the response. The Compose backend uses the internal hostname `elasticsearch` for its connection, whereas commands run on the host use the published port 9200.
+
+## Autocomplete API
+
+Try `curl "http://localhost:8080/api/products/suggest?prefix=wire&size=5"` against a populated index. The prefix must be 1–100 characters. The result limit defaults to 8 and accepts values from 1 to 20.
