@@ -116,3 +116,7 @@ When running the backend outside Compose, check Elasticsearch first with `curl -
 ## Autocomplete API
 
 Try `curl "http://localhost:8080/api/products/suggest?prefix=wire&size=5"` against a populated index. The prefix must be 1–100 characters. The result limit defaults to 8 and accepts values from 1 to 20.
+
+## Starting with an empty catalog
+
+Set `--app.search.seed-on-startup=false` as a backend application argument to disable loading the sample products into a fresh index. This setting leaves products already indexed in Elasticsearch intact.
