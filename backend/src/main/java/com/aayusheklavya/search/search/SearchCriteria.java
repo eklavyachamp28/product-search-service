@@ -28,7 +28,7 @@ public record SearchCriteria(
         sort = sort == null ? SortOption.RELEVANCE : sort;
         if (page < 0) throw new IllegalArgumentException("page must be >= 0");
         if (size < 1 || size > MAX_SIZE) throw new IllegalArgumentException("size must be between 1 and " + MAX_SIZE);
-        if ((long) (page + 1) * size > MAX_WINDOW) throw new IllegalArgumentException("page window too deep; refine the search instead");
+        if ((page + 1L) * size > MAX_WINDOW) throw new IllegalArgumentException("page window too deep; refine the search instead");
         if (minPrice != null && maxPrice != null && minPrice.compareTo(maxPrice) > 0) {
             throw new IllegalArgumentException("minPrice must not exceed maxPrice");
         }
