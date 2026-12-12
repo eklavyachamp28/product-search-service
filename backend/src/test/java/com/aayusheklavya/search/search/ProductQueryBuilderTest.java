@@ -12,9 +12,17 @@ import java.math.BigDecimal;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
 /** Asserts on the JSON DSL the builder produces, without needing a cluster. */
 class ProductQueryBuilderTest {
+    @Test
+    void rejectsPageThatWouldOverflowBeforeWindowValidation() {
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> SearchCriteria.of(null).withPage(Integer.MAX_VALUE))
+                .withMessageContaining("page window");
+    }
+
 
     private static final JacksonJsonpMapper MAPPER = new JacksonJsonpMapper();
 
