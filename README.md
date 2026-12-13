@@ -120,3 +120,5 @@ Try `curl "http://localhost:8080/api/products/suggest?prefix=wire&size=5"` again
 ## Starting with an empty catalog
 
 Set `--app.search.seed-on-startup=false` as a backend application argument to disable loading the sample products into a fresh index. This setting leaves products already indexed in Elasticsearch intact.
+
+Search pages are zero-based. The default size is 12 and the maximum is 48. The end of the requested page, `(page + 1) * size`, must stay at or below 10,000. Refine the search with filters if you reach that limit.
