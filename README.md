@@ -124,3 +124,5 @@ Set `--app.search.seed-on-startup=false` as a backend application argument to di
 Search pages are zero-based. The default size is 12 and the maximum is 48. The end of the requested page, `(page + 1) * size`, must stay at or below 10,000. Refine the search with filters if you reach that limit.
 
 Combine the price filters with `inStock=true` to search available products within a budget. For example, `curl "http://localhost:8080/api/products/search?minPrice=20&maxPrice=100&inStock=true"`. If both price bounds are present, the minimum must be at most the maximum.
+
+For `PUT /api/products/{id}`, the body ID must match the path ID. Creation returns HTTP 201 and replacement returns HTTP 200. A successful deletion returns HTTP 204. Deleting an unknown ID returns HTTP 404.
