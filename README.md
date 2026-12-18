@@ -126,3 +126,5 @@ Search pages are zero-based. The default size is 12 and the maximum is 48. The e
 Combine the price filters with `inStock=true` to search available products within a budget. For example, `curl "http://localhost:8080/api/products/search?minPrice=20&maxPrice=100&inStock=true"`. If both price bounds are present, the minimum must be at most the maximum.
 
 For `PUT /api/products/{id}`, the body ID must match the path ID. Creation returns HTTP 201 and replacement returns HTTP 200. A successful deletion returns HTTP 204. Deleting an unknown ID returns HTTP 404.
+
+For autocomplete, the browser waits for at least two non-whitespace characters and debounces input by 150 milliseconds. The API accepts a one-character prefix, so direct API calls can return suggestions before the browser would request them.
